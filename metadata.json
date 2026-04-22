@@ -1,0 +1,8 @@
+{
+  "name": "聲存存摺 (AudioBank)",
+  "description": "音樂就是資產，用存摺紀錄一生僅有一次的場次。",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

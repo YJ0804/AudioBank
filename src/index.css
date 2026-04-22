@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif TC", serif;
+  --font-sans: "Noto Sans TC", sans-serif;
+  
+  --color-natural-bg: #F8F5F2;
+  --color-natural-primary: #5A5A40;
+  --color-natural-accent: #A68A64;
+  --color-natural-text: #2C2C2C;
+  --color-natural-card: #FFFFFF;
+}
+
+@layer base {
+  body {
+    @apply bg-natural-bg text-natural-text font-sans;
+  }
+  
+  h1, h2, h3, .serif {
+    @apply font-serif;
+  }
+}
+
+.concert-card-shadow {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/30;
+}
+
+.pill {
+  @apply rounded-full px-3 py-1 text-xs border border-natural-primary text-natural-primary transition-colors;
+}
+
+.pill-active {
+  @apply bg-natural-primary text-white;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+

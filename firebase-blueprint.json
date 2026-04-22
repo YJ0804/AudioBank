@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Concert": {
+      "title": "Concert",
+      "description": "A musical performance record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The user who owns this record." },
+        "title": { "type": "string", "description": "Name of the concert." },
+        "performer": { "type": "string", "description": "Name of the performer or group." },
+        "genre": { "type": "string", "description": "Genre of the music." },
+        "date": { "type": "string", "format": "date-time", "description": "When the concert takes place." },
+        "venue": { "type": "string", "description": "Location of the concert." },
+        "seat": { "type": "string", "description": "Seat information." },
+        "repertoire": { "type": "string", "description": "Detailed program or repertoire notes." },
+        "programList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "youtubeLink": { "type": "string" }
+            }
+          },
+          "description": "Structured list of performed pieces with optional links."
+        },
+        "notes": { "type": "string", "description": "Personal reflection or notes." },
+        "price": { "type": "number", "description": "Ticket price." },
+        "duration": { "type": "number", "description": "Concert duration in minutes." },
+        "rating": { "type": "number", "description": "Mental ROI rating (1-10)." },
+        "coverUrl": { "type": "string", "description": "Concert visual/cover image." },
+        "certUrl": { "type": "string", "description": "Link to the certification photo." },
+        "youtubeLinks": { 
+          "type": "array", 
+          "items": { "type": "string" },
+          "description": "YouTube links related to the repertoire."
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "date", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Basic user information.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "concerts/{concertId}": {
+      "schema": "Concert",
+      "description": "User's individual concert records."
+    },
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Public profile for users."
+    }
+  }
+}
